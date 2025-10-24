@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroConsulta Online</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <img src="/assets/logo.png" class="logo" alt="logo">
+    <h1>NeuroConsulta Online</h1>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h2>Telemedicina en Neurología y Neurocirugía</h2>
+    <p>Atención especializada a distancia. Reserve su teleconsulta o solicite una segunda opinión.</p>
+    <div class="buttons">
+      <button id="pay-tele">Teleconsulta $39.99 (PayPhone sandbox)</button>
+      <button id="pay-second">Segunda Opinión $55 (PayPhone sandbox)</button>
+    </div>
+  </section>
+  <section class="blog">
+    <h3>Blog Neuroquirúrgico</h3>
+    <ul>
+      <li><a href="/blog/tce.html">Traumatismo craneoencefálico</a></li>
+      <li><a href="/blog/tumores.html">Tumores del sistema nervioso central</a></li>
+      <li><a href="/blog/aneurisma.html">Aneurisma cerebral</a></li>
+      <li><a href="/blog/hernias.html">Hernias discales</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2025 NeuroConsulta Online — Dr. Néstor J. Palma Moreno</p>
+    <p>Tel: +593 992 733 776 — neuroconsultaonline@gmail.com</p>
+  </div>
+</footer>
+<script>
+document.getElementById('pay-tele').onclick = async ()=> {
+  const r = await fetch('/api/payments/payphone/create', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ patient_id:1, amount:39.99, description:'Teleconsulta' }) });
+  const j = await r.json();
+  alert(j.message + "\nArchivo en /generated/");
+};
+document.getElementById('pay-second').onclick = async ()=> {
+  const r = await fetch('/api/payments/payphone/create', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ patient_id:1, amount:55.00, description:'Segunda Opinion' }) });
+  const j = await r.json();
+  alert(j.message + "\nArchivo en /generated/");
+};
+</script>
+</body>
+</html>

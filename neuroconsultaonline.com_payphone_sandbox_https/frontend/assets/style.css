@@ -1,0 +1,9 @@
+
+:root{--blue:#0056A6;--green:#00A676;--gray:#F3F4F6}
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:var(--gray);color:#222}
+.container{max-width:1000px;margin:0 auto;padding:16px}
+.site-header{background:linear-gradient(90deg,var(--blue),var(--green));color:#fff;padding:12px}
+.logo{height:56px;vertical-align:middle}
+.hero{padding:24px;background:#fff;margin-top:12px;border-radius:8px}
+.buttons button{margin-right:8px;padding:10px 14px;border-radius:6px;border:none;color:#fff;background:var(--blue)}
+.site-footer{padding:12px;text-align:center;font-size:14px;color:#666;margin-top:20px}
